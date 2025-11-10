@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & <span class="bookingBtn">Booking</span> - Wise Guest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        .drop-shadow-lg {
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">Wise Guest</a>
+            <ul id="desktop-menu" class="hidden md:flex space-x-6">
+                <li><a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a></li>
+                <li><a href="rooms.html" class="text-gray-700 hover:text-blue-600">Rooms</a></li>
+                <li><a href="dining.html" class="text-gray-700 hover:text-blue-600">Dining</a></li>
+                <li><a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="booking.html" class="hidden sm:block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-semibold">Book Now</a>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m4 6H4"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Home</a>
+            <a href="rooms.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Rooms</a>
+            <a href="dining.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Dining</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+            <a href="booking.html" class="block py-2 px-4 text-sm sm:hidden hover:bg-gray-200">Book Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-cover bg-center h-96 overflow-hidden">
+	<img src="images/top4.jpg" alt="Luxury hotel exterior" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        <div class="container mx-auto px-4 h-full flex items-center justify-center">
+            <div class="text-center text-white animate-fadeIn">
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-lg">Our Rooms</h1>
+                <p class="text-xl md:text-2xl mb-6 font-light">Discover comfort and luxury in every detail</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-center mb-12">Choose Your Perfect Room</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Standard Room -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room1.jpg" alt="Standard Room" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Standard Room</h3>
+                    <p class="text-gray-600 mb-4">Comfortable and cozy room perfect for solo travelers or couples.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> Queen-size bed</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Free Wi-Fi</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Flat-screen TV</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Air conditioning</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R1 200/night</span>
+                        <button onclick="openModal('Standard Room', 1200)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room2.jpg" alt="Deluxe Room" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Deluxe Room</h3>
+                    <p class="text-gray-600 mb-4">Spacious room with premium amenities for a luxurious stay.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> King-size bed</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Balcony with view</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Mini-bar</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Coffee maker</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R2 100/night</span>
+                        <button onclick="openModal('Deluxe Room', 2100)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Suite -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room3.jpg" alt="Premium Suite" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Premium Suite</h3>
+                    <p class="text-gray-600 mb-4">Ultimate luxury with separate living area and top-tier amenities.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> King-size bed + sofa</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Jacuzzi bathtub</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Kitchenette</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> 24/7 room service</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R3 550/night</span>
+                        <button onclick="openModal('Premium Suite', 3550)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Details Modal -->
+    <div id="guest-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4">Enter Guest Details</h3>
+            <form id="guest-form" class="space-y-4">
+                <input type="hidden" id="room-type-input" name="room">
+                <input type="hidden" id="room-price-input" name="price">
+                <div>
+                    <label for="full-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="cellphone" class="block text-sm font-medium text-gray-700">Cellphone</label>
+                    <input type="tel" id="cellphone" name="cellphone" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="check-in" class="block text-sm font-medium text-gray-700">Check-in Date</label>
+                    <input type="date" id="check-in" name="check-in" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="check-out" class="block text-sm font-medium text-gray-700">Check-out Date</label>
+                    <input type="date" id="check-out" name="check-out" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="guests" class="block text-sm font-medium text-gray-700">Number of Guests</label>
+                    <input type="number" id="guests" name="guests" min="1" class="mt-1 block w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeModal()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- <span class="bookingBtn">Booking</span> Confirmation Section -->
+    <section id="confirmation-section" class="container mx-auto px-4 py-12 hidden">
+        <h2 class="text-3xl font-bold text-center mb-12 animate-fadeIn">Confirm Your <span class="bookingBtn">Booking</span></h2>
+        <div class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-xl font-bold mb-4"><span class="bookingBtn">Booking</span> Details</h3>
+            <div class="mb-6 space-y-2">
+                <p class="text-gray-700"><strong>Room Type:</strong> <span id="room-type">Not selected</span></p>
+                <p class="text-gray-700"><strong>Price per Night:</strong> <span id="room-price">R0</span></p>
+                <p class="text-gray-700"><strong>Full Name:</strong> <span id="full-name-display">Not provided</span></p>
+                <p class="text-gray-700"><strong>Email:</strong> <span id="email-display">Not provided</span></p>
+                <p class="text-gray-700"><strong>Cellphone:</strong> <span id="cellphone-display">Not provided</span></p>
+                <p class="text-gray-700"><strong>Check-in Date:</strong> <span id="check-in-display">Not provided</span></p>
+                <p class="text-gray-700"><strong>Check-out Date:</strong> <span id="check-out-display">Not provided</span></p>
+                <p class="text-gray-700"><strong>Number of Guests:</strong> <span id="guests-display">Not provided</span></p>
+            </div>
+            <div class="flex justify-between space-x-4">
+                <button onclick="resetBooking()" class="w-full bg-gray-300 text-gray-700 p-2 rounded hover:bg-gray-400">Edit Details</button>
+                <button onclick="confirmBooking()" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Confirm Booking</button>
+            </div>
+            <p id="error-message" class="text-red-500 mt-4 hidden"></p>
+            <p id="success-message" class="text-green-500 mt-4 hidden">Booking confirmed! We'll send you a confirmation email.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Wise Guest. All rights reserved.</p>
+            <div class="mt-4">
+                <a href="PrivacyPolicy.html" class="text-gray-400 hover:text-white mx-2">Privacy Policy</a>
+                <a href="TermsOfService.html" class="text-gray-400 hover:text-white mx-2">Terms of Service</a>
+                <a href="contact.html" class="text-gray-400 hover:text-white mx-2">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functions
+        function openModal(roomType, price) {
+            document.getElementById('room-type-input').value = roomType;
+            document.getElementById('room-price-input').value = price;
+            document.getElementById('guest-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('guest-modal').style.display = 'none';
+            document.getElementById('guest-form').reset();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('guest-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+
+        // Guest form submission
+        let bookingData = {};
+        document.getElementById('guest-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            bookingData = {
+                roomType: document.getElementById('room-type-input').value,
+                roomPrice: document.getElementById('room-price-input').value,
+                fullName: document.getElementById('full-name').value,
+                email: document.getElementById('email').value,
+                cellphone: document.getElementById('cellphone').value,
+                checkIn: document.getElementById('check-in').value,
+                checkOut: document.getElementById('check-out').value,
+                guests: document.getElementById('guests').value
+            };
+
+            // Display booking details
+            document.getElementById('room-type').textContent = bookingData.roomType || 'Not selected';
+            document.getElementById('room-price').textContent = `R${bookingData.roomPrice || 0}`;
+            document.getElementById('full-name-display').textContent = bookingData.fullName || 'Not provided';
+            document.getElementById('email-display').textContent = bookingData.email || 'Not provided';
+            document.getElementById('cellphone-display').textContent = bookingData.cellphone || 'Not provided';
+            document.getElementById('check-in-display').textContent = bookingData.checkIn || 'Not provided';
+            document.getElementById('check-out-display').textContent = bookingData.checkOut || 'Not provided';
+            document.getElementById('guests-display').textContent = bookingData.guests || 'Not provided';
+
+            // Show confirmation section and scroll to it
+            document.getElementById('confirmation-section').classList.remove('hidden');
+            document.getElementById('confirmation-section').scrollIntoView({ behavior: 'smooth' });
+            closeModal();
+        });
+
+        // Confirm booking
+        async function confirmBooking() {
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+            errorMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+
+            // Basic validation
+            const today = new Date().toISOString().split('T')[0];
+            if (!bookingData.fullName || !bookingData.email || !bookingData.cellphone || !bookingData.checkIn || !bookingData.checkOut || !bookingData.guests) {
+                errorMessage.textContent = "Please provide all guest details.";
+                errorMessage.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+                return;
+            }
+            if (bookingData.checkIn < today || bookingData.checkOut <= bookingData.checkIn) {
+                errorMessage.textContent = "Check-in must be today or later, and check-out must be after check-in.";
+                errorMessage.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+                return;
+            }
+
+            try {
+                // Send booking data to the backend server
+                const response = await fetch('http://localhost:3000/api/bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bookingData),
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    // If the server returned an error (e.g., 409 Conflict)
+                    throw new Error(result.message);
+                }
+
+                successMessage.textContent = result.message;
+                successMessage.classList.remove('hidden');
+            } catch (error) {
+                errorMessage.textContent = error.message || 'An unexpected error occurred. Please try again.';
+                errorMessage.classList.remove('hidden');
+            }
+        }
+
+        // Reset booking process
+        function resetBooking() {
+            bookingData = {};
+            document.getElementById('confirmation-section').classList.add('hidden');
+            document.getElementById('guest-form').reset();
+            document.getElementById('room-type').textContent = 'Not selected';
+            document.getElementById('room-price').textContent = 'R0';
+            document.getElementById('full-name-display').textContent = 'Not provided';
+            document.getElementById('email-display').textContent = 'Not provided';
+            document.getElementById('cellphone-display').textContent = 'Not provided';
+            document.getElementById('check-in-display').textContent = 'Not provided';
+            document.getElementById('check-out-display').textContent = 'Not provided';
+            document.getElementById('guests-display').textContent = 'Not provided';
+            document.getElementById('error-message').classList.add('hidden');
+            document.getElementById('success-message').classList.add('hidden');
+        }
+    </script>
+
+<!-- <span class="bookingBtn">Booking</span> Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Book Your Trip</h2>
+    <form id="bookingForm">
+      <label>Full Name:</label><input type="text" name="name" required>
+      <label>Email:</label><input type="email" name="email" required>
+      <label>Phone Number:</label><input type="tel" name="phone" required>
+      <label>Travel Date:</label><input type="date" name="date" required>
+      <label>Destination:</label><input type="text" name="destination" required>
+      <label>Message:</label><textarea name="message"></textarea>
+      <button type="submit">Submit <span class="bookingBtn">Booking</span></button>
+    </form>
+    <div id="bookingSuccess" style="display:none;color:green;margin-top:10px;">✅ <span class="bookingBtn">Booking</span> confirmed! We'll contact you shortly.</div>
+  </div>
+</div>
+
+<style>
+.modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color:#fff; margin:10% auto; padding:20px; border-radius:8px; max-width:400px; width:90%; }
+.close { float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+.modal-content input, .modal-content textarea { width:100%; padding:8px; margin:5px 0; }
+.modal-content button { padding:10px 20px; background:#007bff; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+.modal-content button:hover { background:#0056b3; }
+@media (max-width:768px) { .modal-content { margin:20% auto; } }
+</style>
+<script>
+  document.getElementById('mobile-menu-button').addEventListener('click', function() {
+    var menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Wise Guest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fade-in animation for hero content */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        /* Ensure text is readable on bright images */
+        .drop-shadow-lg {
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+        /* Smooth hover effect for buttons */
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">Wise Guest</a>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a></li>
+                <li><a href="rooms.html" class="text-gray-700 hover:text-blue-600">Rooms</a></li>
+                <li><a href="dining.html" class="text-gray-700 hover:text-blue-600">Dining</a></li>
+                <li><a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="booking.html" class="hidden sm:block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-semibold">Book Now</a>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m4 6H4"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Home</a>
+            <a href="rooms.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Rooms</a>
+            <a href="dining.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Dining</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+            <a href="booking.html" class="block py-2 px-4 text-sm sm:hidden hover:bg-gray-200">Book Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-cover bg-center h-96 overflow-hidden">
+	<img src="images/top4.jpg" alt="Luxury hotel exterior" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        <div class="container mx-auto px-4 h-full flex items-center justify-center">
+            <div class="text-center text-white animate-fadeIn">
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-lg">Terms of Service</h1>
+                <p class="text-xl md:text-2xl mb-6 font-light">Our Commitment to Your Stay</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms of Service Content -->
+    <section id="terms-content" class="container mx-auto px-4 py-12 max-w-4xl">
+        <h2 class="text-3xl font-bold mb-6">Wise Guest Terms of Service</h2>
+        <p class="text-gray-600 mb-4">Last Updated: October 19, 2025</p>
+        
+        <div class="space-y-8 text-gray-700">
+            <div>
+                <h3 class="text-xl font-semibold mb-3">1. Acceptance of Terms</h3>
+                <p>By using our website or services, you agree to these Terms of Service. If you do not agree, please do not use our services.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">2. <span class="bookingBtn">Booking</span> and Reservations</h3>
+                <p>Reservations are subject to availability and require a valid payment method. Cancellations must be made 48 hours prior to check-in to avoid fees.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">3. Payment Terms</h3>
+                <p>Full payment is required at the time of booking. Accepted payment methods include credit/debit cards. All prices are in Rand.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">4. Guest Conduct</h3>
+                <p>Guests are expected to respect hotel property and other guests. Any damages caused will be charged to the guest’s account.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">5. Liability</h3>
+                <p>Wise Guest is not liable for loss or damage to personal belongings. We recommend using in-room safes for valuables.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">6. Modifications</h3>
+                <p>We reserve the right to modify these terms at any time. Updates will be posted on this page.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-3">7. Contact Us</h3>
+                <p>For questions about these Terms, please contact us at:<br>Email: reservations@wiseguest.com<br>Phone: +27 825 991 121</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Wise Guest. All rights reserved.</p>
+            <div class="mt-4">
+                <a href="PrivacyPolicy.html" class="text-gray-400 hover:text-white mx-2">Privacy Policy</a>
+                <a href="TermsOfService.html" class="text-gray-400 hover:text-white mx-2">Terms of Service</a>
+                <a href="contact.html" class="text-gray-400 hover:text-white mx-2">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+<!-- <span class="bookingBtn">Booking</span> Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Book Your Trip</h2>
+    <form id="bookingForm">
+      <label>Full Name:</label><input type="text" name="name" required>
+      <label>Email:</label><input type="email" name="email" required>
+      <label>Phone Number:</label><input type="tel" name="phone" required>
+      <label>Travel Date:</label><input type="date" name="date" required>
+      <label>Destination:</label><input type="text" name="destination" required>
+      <label>Message:</label><textarea name="message"></textarea>
+      <button type="submit">Submit <span class="bookingBtn">Booking</span></button>
+    </form>
+    <div id="bookingSuccess" style="display:none;color:green;margin-top:10px;">✅ <span class="bookingBtn">Booking</span> confirmed! We'll contact you shortly.</div>
+  </div>
+</div>
+
+<style>
+.modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color:#fff; margin:10% auto; padding:20px; border-radius:8px; max-width:400px; width:90%; }
+.close { float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+.modal-content input, .modal-content textarea { width:100%; padding:8px; margin:5px 0; }
+.modal-content button { padding:10px 20px; background:#007bff; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+.modal-content button:hover { background:#0056b3; }
+@media (max-width:768px) { .modal-content { margin:20% auto; } }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var modal = document.getElementById("bookingModal");
+  var btns = document.querySelectorAll(".bookingBtn");
+  var span = document.querySelectorAll(".close")[0];
+  btns.forEach(function(btn){ btn.onclick = function(){ modal.style.display = "block"; } });
+  span.onclick = function(){ modal.style.display = "none"; }
+  window.onclick = function(event){ if(event.target==modal){ modal.style.display="none"; } }
+  var form = document.getElementById("bookingForm");
+  form.onsubmit = function(e){
+    e.preventDefault();
+    document.getElementById("bookingSuccess").style.display="block";
+    form.reset();
+  };
+
+  document.getElementById('mobile-menu-button').addEventListener('click', function() {
+    var menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  });
+});
+</script>
+</body>
+</html>

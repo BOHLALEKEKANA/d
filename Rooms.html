@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & <span class="bookingBtn">Booking</span> - Wise Guest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        .drop-shadow-lg {
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">Wise Guest</a>
+            <ul id="desktop-menu" class="hidden md:flex space-x-6">
+                <li><a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a></li>
+                <li><a href="rooms.html" class="text-gray-700 hover:text-blue-600">Rooms</a></li>
+                <li><a href="dining.html" class="text-gray-700 hover:text-blue-600">Dining</a></li>
+                <li><a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="booking.html" class="hidden sm:block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-semibold">Book Now</a>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m4 6H4"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Home</a>
+            <a href="rooms.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Rooms</a>
+            <a href="dining.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Dining</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+            <a href="booking.html" class="block py-2 px-4 text-sm sm:hidden hover:bg-gray-200">Book Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-cover bg-center h-96 overflow-hidden">
+	<img src="images/top4.jpg" alt="Luxury hotel exterior" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        <div class="container mx-auto px-4 h-full flex items-center justify-center">
+            <div class="text-center text-white animate-fadeIn">
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-lg">Our Rooms</h1>
+                <p class="text-xl md:text-2xl mb-6 font-light">Discover comfort and luxury in every detail</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-center mb-12">Choose Your Perfect Room</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Standard Room -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room1.jpg" alt="Standard Room" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Standard Room</h3>
+                    <p class="text-gray-600 mb-4">Comfortable and cozy room perfect for solo travelers or couples.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> Queen-size bed</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Free Wi-Fi</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Flat-screen TV</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Air conditioning</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R1 200/night</span>
+                        <a href="Booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room2.jpg" alt="Deluxe Room" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Deluxe Room</h3>
+                    <p class="text-gray-600 mb-4">Spacious room with premium amenities for a luxurious stay.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> King-size bed</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Balcony with view</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Mini-bar</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Coffee maker</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R2 100/night</span>
+                        <a href="Booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Suite -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="images/room3.jpg" alt="Premium Suite" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Premium Suite</h3>
+                    <p class="text-gray-600 mb-4">Ultimate luxury with separate living area and top-tier amenities.</p>
+                    <ul class="text-sm text-gray-700 mb-4 space-y-2">
+                        <li class="flex items-center"><span class="mr-2">✓</span> King-size bed + sofa</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Jacuzzi bathtub</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> Kitchenette</li>
+                        <li class="flex items-center"><span class="mr-2">✓</span> 24/7 room service</li>
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-blue-600">R3 550/night</span>
+                        <a href="Booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Wise Guest. All rights reserved.</p>
+            <div class="mt-4">
+                <a href="privacypolicy.html" class="text-gray-400 hover:text-white mx-2">Privacy Policy</a>
+                <a href="termsofservice.html" class="text-gray-400 hover:text-white mx-2">Terms of Service</a>
+                <a href="contact.html" class="text-gray-400 hover:text-white mx-2">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+            reset<span class="bookingBtn">Booking</span>(); // Reset after successful booking
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
